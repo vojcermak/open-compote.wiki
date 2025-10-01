@@ -9,7 +9,7 @@ List of Essence engine games and associated .sga versions:
 
 | Version | Games                                                  |
 | --------| -------------                                          |
-| 2.0     | Impossible Creatures,<br> Warhammer 40,000: Dawn of War|
+| [2.0](/sgav2)| Impossible Creatures,<br> Warhammer 40,000: Dawn of War|
 | 3.0     | The Outfit                                             |
 | 4.0     | Company of heroes                                      |
 | 5.0     | Warhammer 40,000: Dawn of War 2                        |
