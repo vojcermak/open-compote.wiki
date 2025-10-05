@@ -10,9 +10,19 @@
 | 172   | 175  | 4     | UInt-32           | TOC size     |
 | 176   | 179  | 4     | UInt-32           | Data offset  |
 
+1. Magic word - Used to identify binary file as SGA archive. Always contains ASCII string "ARCHIVE_".
+2. Version - Used to identify exact version of sga archive. For SGA V2 it should always be 2. 
+
+> Other SGA versions can divide this field to major and minor values, but I was not able to verify this for SGA v2 archives. 
+
+3. File has - Used for [error correction](./Error-Correction).
+4. Archive name - Utf-16-le string with name of the archive. This name is not the same as the name of the .sga file.
+5. TOC hash - Used for [error correction](./Error-Correction).
+6. TOC size - Table of contents size in bytes. 
+7. Data offset - The starting position of the data block.
 
 ## Table of Contents (TOC)
-Table of contents is located directly after the archive header. TOC is divided to 4 parts: TOC header, Drive definition list, Folder definition list, File definition list and name list. 
+Table of contents is located directly after the archive header. TOC is divided to 5 parts: TOC header, Drive definition list, Folder definition list, File definition list and name list. 
 
 ### TOC Header
 
@@ -63,3 +73,4 @@ Table of contents is located directly after the archive header. TOC is divided t
 Name list is positioned after file definition list and is a list of C strings names of all files and folders in archive. 
 
 ## Data Block
+Data block is always the same between all version, for more info see [Data block](./Home#data-block).
