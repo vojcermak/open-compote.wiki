@@ -69,6 +69,8 @@ Table of contents is located directly after the archive header. TOC is divided t
 | 0     | 3    | 4     | UInt-32           | Compressed Size   |
 | 0     | 3    | 4     | UInt-32           | Decompressed Size |
 
+> Difference between the Impossible Creatures archives and DOW archives is the size of the storage flag; Dawn Of War uses 4 bytes, where as Impossible Creatures uses only 1 byte.
+
 ### Name list
 Name list is positioned after file definition list and is a list of C strings names of all files and folders in archive. 
 
