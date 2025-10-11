@@ -37,14 +37,16 @@ Table of contents is located directly after the archive header. TOC is divided t
 | 18    | 21   | 4     | UInt-32           | Name offset  |
 | 22    | 23   | 2     | UInt-16           | Name count   |
 
-1. Drive offset -
-2. Drive count -
-3. Folder offset -
-4. Folder count -
-5. File offset -
-6. File count -
-7. Name offset -
-8. Name count -
+1. Drive offset - Relative offset to start of the drive definition list. (Always 24)
+2. Drive count - Count of drives(Root folders) in the archive.
+3. Folder offset - Relative offset to start of the folders definition list. 
+4. Folder count - Count of folders in the archive.
+5. File offset - Relative offset to the start of the file definitions list.
+6. File count - Count of files in archives.
+7. Name offset - Relative offset to the starts of name array.
+8. Name count - Count of names in the archive.
+
+Offsets are represented as number of bytes from the start of TOC header. (Toc starts after the data offset field, at position 180.) 
 
 ### Drives definition
 
@@ -58,13 +60,16 @@ Table of contents is located directly after the archive header. TOC is divided t
 | 134   | 135  | 2     | UInt-16           | Last file    |
 | 136   | 137  | 2     | UInt-16           | Root folder  |
 
-1. Alias -
-2. Name -
-3. First folder -
-4. Last folder -
-5. First file -
-6. Last file -
-7. Root folder -
+1. Alias - 64 characters long ASCII string representing the name of the drive.
+2. Name - 64 characters long ASCII string working as name alias.
+
+> I`am not sure what is the difference between Name and Alias fields. Some archives have these values the same, so have different values. 
+
+3. First folder - Index into folder for begging of files.
+4. Last folder - Index of the last folder ing the drive.
+5. First file - Index of the first file in the drive.
+6. Last file - Index of the last file in the drive.
+7. Root folder - Index of the root folder of the drive. 
 
 ### Folders definition
 
@@ -76,11 +81,11 @@ Table of contents is located directly after the archive header. TOC is divided t
 | 7     | 8    | 2     | UInt-16           | First file   |
 | 8     | 9    | 2     | UInt-16           | Last file    |
 
-1. Name offset -
-2. First folder -
-3. Last folder -
-4. First file -
-5. Last file -
+1. Name offset - Byte offset to the begging of the name of this folder in the name list. 
+2. First folder - Index into folders for begging of folders.
+3. Last folder - Index into folders for end of folders.
+4. First file - Index into file list to the first file in the folded.
+5. Last file - Index into file list to the last file in the folder.
 
 ### File definition
 
@@ -92,14 +97,14 @@ Table of contents is located directly after the archive header. TOC is divided t
 | 0     | 3    | 4     | UInt-32           | Compressed Size   |
 | 0     | 3    | 4     | UInt-32           | Decompressed Size |
 
-1. Name offset -
+1. Name offset - Byte offset to the begging of the name of this folder in the name list. 
 2. Storage Flag -
 
 > Difference between the Impossible Creatures archives and DOW archives is the size of the storage flag; Dawn Of War uses 4 bytes, where as Impossible Creatures uses only 1 byte.
 
-3. Data Offset -
-4. Compressed Size -
-5. Decompressed Size -
+3. Data Offset - Relative byte offset to the begging of the buffer containing the file data id data block.
+4. Compressed Size - Size of the compressed data in data block. (bytes)
+5. Decompressed Size - Size of the decompressed file. (bytes)
 
 ### Name list
 Name list is an Array of ASCII null terminated strings representing names of all files and folders in archive.
