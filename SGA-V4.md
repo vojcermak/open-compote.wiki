@@ -98,20 +98,27 @@ Offsets represent the count of bytes from the start of the TOC header. (Toc star
 | 4     | 7    | 4     | UInt-32           | Data Offset       |
 | 8     | 11   | 4     | UInt-32           | Compressed Size   |
 | 12    | 15   | 4     | UInt-32           | Decompressed Size |
-| 16    | 19   | 4     | 32-bit Unix time  | Created           |
-| 20    | 20   | 1     | UInt-8            | Verification type |
+| 16    | 19   | 4     | 32-bit Unix time  | Modified          |
+| 20    | 20   | 1     | UInt-8            | Unused            |
 | 21    | 21   | 1     | UInt-8            | Storage type      |
 
 1. Name offset - Byte offset to the beginning of the name of this folder in the name list. 
 3. Data Offset - Relative byte offset to the beginning of the buffer containing the file data in the data block.
 4. Compressed Size - Size of the compressed data in the data block. (bytes)
 5. Decompressed Size - Size of the decompressed file. (bytes)
-6. Created - Linux timestamp when the file was created?
+6. Modified - Linux timestamp when the file was changed.
+7. Unused - unused in this version of the SGA archive.
+8. Storage type - type of compression used. 
 
-> I am not sure if this is the creation date or the last modified date. 
+#### Storage type:
+The storage type flag determines whether the file is compressed and, if so, which compression type was used. It can be one of three values:
+
+- 0 - Uncompress
+- 1 - Stream compress
+- 2 - Buffer compress
 
 ### Name list
 Name list is an Array of ASCII null-terminated strings representing the names of all files and folders in the archive.
 
 ## Data Block
-Data block is always the same between all versions, for more info see [Data block](./Home#data-block).
+The Data block remains the same between all SGA versions. For more info, see [Data block](./Home#data-block).
