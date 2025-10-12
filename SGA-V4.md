@@ -98,25 +98,17 @@ Offsets represent the count of bytes from the start of the TOC header. (Toc star
 | 4     | 7    | 4     | UInt-32           | Data Offset       |
 | 8     | 11   | 4     | UInt-32           | Compressed Size   |
 | 12    | 15   | 4     | UInt-32           | Decompressed Size |
-| 16    | 19   | 4     | 32-bit Unix time  | Last unbelivable  | 
+| 16    | 19   | 4     | 32-bit Unix time  | Created           |
+| 20    | 20   | 1     | UInt-8            | Verification type |
+| 21    | 21   | 1     | UInt-8            | Storage type      |
 
 1. Name offset - Byte offset to the beginning of the name of this folder in the name list. 
-2. Storage Flag - Type [file compression](./SGA-V2#storage-flag).
-
-> The difference between the Impossible Creatures archives and DOW archives is the size of the storage flag; Dawn of War uses 4 bytes, whereas Impossible Creatures uses only 1 byte.
-
 3. Data Offset - Relative byte offset to the beginning of the buffer containing the file data in the data block.
 4. Compressed Size - Size of the compressed data in the data block. (bytes)
 5. Decompressed Size - Size of the decompressed file. (bytes)
+6. Created - Linux timestamp when the file was created?
 
-#### Storage flag
-Storage flag determines if the file is compressed and, if so, what compression type was used. It can be one of three values:
-
-- 0 - Raw
-- 16 - Buffer Compressed
-- 32 - Stream Compressed
-
-For more info about compression, see [Data block](./Home#data-block).
+> I am not sure if this is the creation date or the last modified date. 
 
 ### Name list
 Name list is an Array of ASCII null-terminated strings representing the names of all files and folders in the archive.
