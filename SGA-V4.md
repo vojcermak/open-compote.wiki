@@ -95,10 +95,10 @@ Offsets represent the count of bytes from the start of the TOC header. (Toc star
 | Start | Stop | Size  | Type              | Name              |
 | ----- | ---- | ----- | ----------------- | ----------------- |
 | 0     | 3    | 4     | UInt-32           | Name offset       |
-| 0     | 3    | 4     | UInt-32           | Storage Flag      |
-| 0     | 3    | 4     | UInt-32           | Data Offset       |
-| 0     | 3    | 4     | UInt-32           | Compressed Size   |
-| 0     | 3    | 4     | UInt-32           | Decompressed Size |
+| 4     | 7    | 4     | UInt-32           | Data Offset       |
+| 8     | 11   | 4     | UInt-32           | Compressed Size   |
+| 12    | 15   | 4     | UInt-32           | Decompressed Size |
+| 16    | 19   | 4     | 32-bit Unix time  | Last unbelivable  | 
 
 1. Name offset - Byte offset to the beginning of the name of this folder in the name list. 
 2. Storage Flag - Type [file compression](./SGA-V2#storage-flag).
