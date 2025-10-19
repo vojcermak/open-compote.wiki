@@ -53,18 +53,18 @@ Offsets represent the count of bytes from the start of the TOC header. (Toc star
 
 | Start | Stop | Size  | Type              | Name         |
 | ----- | ---- | ----- | ----------------- | ------------ |
-| 0     | 63   | 64    | String            | Alias        |
-| 64    | 127  | 64    | String            | Name         |
+| 0     | 63   | 64    | String (UTF-8)    | Alias        |
+| 64    | 127  | 64    | String (UTF-8)    | Name         |
 | 128   | 131  | 4     | UInt-32           | First folder |
 | 132   | 135  | 4     | UInt-32           | Last folder  |
 | 136   | 139  | 4     | UInt-32           | First file   |
 | 140   | 143  | 4     | UInt-32           | Last file    |
 | 144   | 147  | 4     | UInt-32           | Root folder  |
 
-1. Alias - 64 characters long ASCII string representing the name of the drive.
-2. Name - 64 characters long ASCII string working as a name alias.
+1. Alias - 64 characters long UTF-8 encoded string representing the name of the drive.
+2. Name - 64 characters long UTF-8 encoded string working as a name alias.
 
-> I'm not sure what the difference is between the Name and Alias fields. Some archives have these values the same, some have different values. 
+> I'm not sure what the difference is between the Name and Alias fields. Some archives have these values the same, some have different values. The Company of Heroes 2 archive viewer shows the Alias as the name of the drive.
 
 3. First folder - Index into the folder definition list to the first folder in the drive.
 4. Last folder - Index into the folder definition list to the last folder in the drive.
@@ -73,6 +73,10 @@ Offsets represent the count of bytes from the start of the TOC header. (Toc star
 7. Root folder - Index into the folder definition of this drive root folder. 
 
 >  File and folder definitions are indexed from 0. The root folder is generally the first folder in the folder list. The last file/folder index is the index of the first object that is not present in the folder. If the first and last indexes have the same value, that means the driver or folder does not contain any folders/files.
+
+>  Names in the name list, drive names and aliases are converted to lower case letters when they are written to the archive. 
+
+> Fun fact: Archive viewer from Company of Heroes 2 mod tools reads all names from the name list as an ASCII string, which means that files/folders using non-ASCII characters appear as question marks. But archive.exe from game files can write UTF-8 strings without issues. Drive aliases are not affected.
 
 ### Folders definition
 
@@ -121,8 +125,8 @@ The storage type flag determines whether the file is compressed and, if so, whic
 - 1 - Stream compress
 - 2 - Buffer compress
 
-### Name list
-Name list is an Array of ASCII null-terminated strings representing the names of all files and folders in the archive.
+### Name list 
+Name list is an Array of UTF-8 null-terminated strings representing the names of all files and folders in the archive.
 
 ### Hash list
 
