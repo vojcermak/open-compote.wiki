@@ -11,8 +11,8 @@
 | 148   | 151  | 4     | UInt-32           | Unknown      |
 
 1. Magic word - Used to identify a file as an SGA archive. Always contains an ASCII string with the value "ARCHIVE_".
-2. Version Major - Used to identify the exact version of sga archive. For SGA V4, it should always be 4. 
-3. Version Minor - Sometimes called platform. Indemnify path version os sga archive.
+2. Version Major - Used to identify the exact version of the SGA archive. For SGA V7, it should always be 7. 
+3. Version Minor - Sometimes called platform. Identifies the platform for which the archive was bundled.
 4. Archive name - UTF-16-LE string with the name of the archive. This name does not need to be the same as the name of the file itself.
 6. TOC size - Table of contents size in bytes. 
 7. Data offset - The starting position of the data block.
@@ -45,9 +45,7 @@ The table of contents is located directly after the archive header. TOC is divid
 7. Name offset - Relative offset to the start of the name array.
 8. Name count - Count of names in the archive.
 9. Hash offset - Relative offset to the start of the hash array.
-10. Block size - ?
-
-> I`m not sure what exactly the block size is. But I have a theory, which I need to test.
+10. Block size - Size of hash block. Used in [Error correction](./Error-Correction).
 
 Offsets represent the count of bytes from the start of the TOC header. (Toc starts after the data offset field, at position 152.) 
 
@@ -106,15 +104,15 @@ Offsets represent the count of bytes from the start of the TOC header. (Toc star
 | 22    | 25   | 1     | CRC-32            | CRC               |
 | 26    | 29   | 1     | UInt-32           | Hash offset       |
 
-1. Name offset - Byte offset to the beginning of the name of this folder in the name list. 
+1. Name offset - Byte offset to the beginning of the name of this file in the name list. 
 2. Data Offset - Relative byte offset to the beginning of the buffer containing the file data in the data block.
 3. Compressed Size - Size of the compressed data in the data block. (bytes)
 4. Decompressed Size - Size of the decompressed file. (bytes)
 5. Modified - Linux timestamp when the file was changed.
-6. Verification type - See error correction.
+6. Verification type - Determines what verification type should be used. For more info, see [Error correction](./Error-Correction). 
 7. Storage type - type of compression used. 
-9. CRC - 32-bit CRC
-10. Hash offset -
+9. CRC - 32-bit CRC of the compressed file. CRC is always populated even when the Verification type is not set to `crc`. 
+10. Hash offset - Byte offset to the beginning of the first hash in the hash list. For more info, see [Error correction](./Error-Correction).
 
 #### Storage type:
 The storage type flag determines whether the file is compressed and, if so, which compression type was used. It can be one of three values:
