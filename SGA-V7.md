@@ -45,7 +45,7 @@ The table of contents is located directly after the archive header. TOC is divid
 7. Name offset - Relative offset to the start of the name array.
 8. Name count - Count of names in the archive.
 9. Hash offset - Relative offset to the start of the hash array.
-10. Block size - Size of hash block. Used in [Error correction](./Error-Correction).
+10. Block size - Size of hash block. Used in [Error correction](./Error-Correction#newer-error-correction-v7---).
 
 Offsets represent the count of bytes from the start of the TOC header. (Toc starts after the data offset field, at position 152.) 
 
@@ -113,10 +113,10 @@ Offsets represent the count of bytes from the start of the TOC header. (Toc star
 3. Compressed Size - Size of the compressed data in the data block. (bytes)
 4. Decompressed Size - Size of the decompressed file. (bytes)
 5. Modified - Linux timestamp when the file was changed.
-6. Verification type - Determines what verification type should be used. For more info, see [Error correction](./Error-Correction). 
+6. Verification type - Determines what verification type should be used. For more info, see [Error correction](./Error-Correction#newer-error-correction-v7---). 
 7. Storage type - type of compression used. 
 9. CRC - 32-bit CRC of the compressed file. CRC is always populated even when the Verification type is not set to `crc`. 
-10. Hash offset - Byte offset to the beginning of the first hash in the hash list. For more info, see [Error correction](./Error-Correction).
+10. Hash offset - Byte offset to the beginning of the first hash in the hash list. For more info, see [Error correction](./Error-Correction#newer-error-correction-v7---).
 
 #### Storage type:
 The storage type flag determines whether the file is compressed and, if so, which compression type was used. It can be one of three values:

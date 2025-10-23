@@ -15,6 +15,7 @@ List of Essence engine games and associated .sga versions:
 | 3.0            | The Outfit                                             |
 | [4.0](./SGA-V4)| Company of heroes                                      |
 | [5.0](./SGA-V5)| Warhammer 40,000: Dawn of War 2                        |
+| 6.0            | Can be created using Company of Heroes 2 archive.exe.  |
 | [7.0](./SGA-V7)| Company of Heroes 2                                    |
 | 9.0            | Warhammer 40,000: Dawn of War 3                        |
 | 10.0           | Age of Empires 4,<br> Company of Heroes 3              |
