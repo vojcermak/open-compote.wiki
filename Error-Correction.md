@@ -1,22 +1,32 @@
-Error correction in .sga files is different between older versions of SGA files (v2 - v4) where entire archive is verified by checksum and newer version where each file is verified separately. 
+Error correction in .sga files is different between older versions of SGA files (v2 - v4), where the entire archive is verified by checksum and newer versions, where each file is verified separately. 
 
 # Older error correction (V2 - V5)
-This method uses two archive header checksums to validate the contents of the archive file checksum and TOC checksum. Both are MD5 hashes of the file data.
+This method uses two checksums located in the archive header: File hash and TOC hash.
 
-## File checksum
-File checksum is used to validate entire contents of the file. It starts after archive header and contains entire rest of the file including TOC. 
+## File hash
+File hash is an MD5 hash used to validate the entire contents of the archive. It starts after the archive header and contains the rest of the file, including the TOC. 
 
-The hash uses an eigen value of `E01519D6-2DB7-4640-AF54-0A23319C56C3`.
+The hash uses an eigenvalue of `E01519D6-2DB7-4640-AF54-0A23319C56C3`.
 
-## TOC checksum
-TOC checksum is used to validate integrity of only the table of contents. 
+## TOC hash
+TOC hash is an MD5 hash used to validate the integrity of the table of contents. 
 
-The hash uses an eigen value of `DFC9AF62-FC1B-4180-BC27-11CCE87D3EFF`.
+The hash uses an eigenvalue of `DFC9AF62-FC1B-4180-BC27-11CCE87D3EFF`.
 
 # Newer error correction (V7 - ?)
-This method applies for each file separately. And you can chose between different error correction options:
+This method applies to each file separately. You can choose between different error correction options using the Verification type attribute in the file definition. Available options are:
 
-- None 
-- CRC
-- MD5 hash
-- SHA 1 hash
+- 0 - None 
+- 1 - CRC
+- 2 - Block CRC
+- 3 - Block MD5
+- 4 - Block SHA-1
+
+## None
+The file is not validated.
+
+## CRC
+The entire file contents is validated using CRC-32. The resulting value is stored in the CRC attribute in the file definition.
+
+## Blocks
+All of these options divide the compressed file contents into blocks. Each block has a maximum size of block size attribute from the TOC header.  
