@@ -29,9 +29,9 @@ The file is not validated.
 The entire file contents is validated using CRC-32. The resulting value is stored in the CRC attribute in the file definition. CRC is always present even when the file validation is not set to CRC.
 
 ## Blocks
-All of these options divide the compressed file contents into blocks. Each block has the maximum set by the block size value in TOC header. If the file is smaller then 1 block or does not fit into blocks the last block will be smaller. Each block is hased separetly the resulting hash is stored to hash array. Byte offset of the first hash for current file is stored in the file definition hash offset value. 
+All of these options divide the contents of the compressed file into blocks. Each block has the maximum size set by the block size value in the TOC header. If the file is smaller than 1 block or does not fit into blocks, the last block will be smaller. Each block is hashed separately, and the resulting hash is stored in the hash array. The offset of the first hash in the hash array for a file is stored in the file definition hash offset value. 
 
-Avalible option are:
-- crc_block - Using standart CRC to hash blocks.
-- md5_block - Using MD5 to hash blocks.
-- sha1_blocks - Using SHA-1 to hash blocks.
+Available options are:
+- Block CRC - Using standard CRC to hash blocks.
+- Block MD5 - Using MD5 to hash blocks.
+- Block SHA-1 - Using SHA-1 to hash blocks.
